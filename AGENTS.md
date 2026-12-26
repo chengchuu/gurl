@@ -125,10 +125,13 @@ committed. Keep generated output ignored by Git.
 
 ## Workflow and change discipline
 
-CI verifies formatting and module tidiness, then runs tests, race tests, vet, builds, the basic
-example, site generation, and artifact validation. The Pages workflow repeats package checks,
-generates and validates `dist/pages`, uploads that directory, and deploys through the
-`github-pages` environment with only the required permissions.
+CI runs a two-version matrix: Go `1.19.x`, matching the `go.mod` minimum, and the exact Go
+`1.26.12` release used for Pages. Each entry verifies formatting and module tidiness, then runs
+tests, race tests, vet, builds, the basic example, site generation, and artifact validation. The
+Pages workflow uses Go `1.26.12`, repeats package checks, generates and validates `dist/pages`,
+uploads that directory, and deploys through the `github-pages` environment with only the required
+permissions. Keep the CI minimum entry aligned with `go.mod`, and change the Pages Go version and its
+CI entry together.
 
 Keep all checks independent of external network services. Add deterministic tests for configuration,
 identity, routes, metadata, API extraction, theme, scope, caching, or validation changes. Preserve
